@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>DrivePedia | Our Fleet</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <section class="fleet-header">
+        <p class="small-title">THE CARS</p>
+        <h1>Our Impressive Fleet</h1>
+    </section>
+
+    <!-- CARS GRID -->
+    <section class="fleet">
+        <div class="car-card">
+            <img src="./images/toyato.jpg">
+            <h3>Toyota Urban Cruiser</h3>
+            <p>Starting at</p>
+            <div class="price-row">
+                <span>₹3500 / day</span>
+                <button onclick="rentNow('Toyota Urban Cruiser',3500)">Rent</button>
+            </div>
+        </div>
+
+        <div class="car-card">
+            <img src="./images/clanzo.jpg">
+            <h3>Toyota Glanza</h3>
+            <p>Starting at</p>
+            <div class="price-row">
+                <span>₹3000 / day</span>
+                <button onclick="rentNow('Toyota Glanza',3000)">Rent</button>
+            </div>
+        </div>
+
+        <div class="car-card">
+            <img src="./images/fortuner.jpg">
+            <h3>Toyota Fortuner</h3>
+            <p>Starting at</p>
+            <div class="price-row">
+                <span>₹6500 / day</span>
+                <button onclick="rentNow('Toyota Fortuner',6500)">Rent</button>
+            </div>
+        </div>
+
+        <div class="car-card">
+            <img src="./images/mahindra.jpg">
+            <h3>Mahindra Thar</h3>
+            <p>Starting at</p>
+            <div class="price-row">
+                <span>₹5500 / day</span>
+                <button onclick="rentNow('Mahindra Thar',5500)">Rent</button>
+            </div>
+        </div>
+
+        <div class="car-card">
+            <img src="./images/hyundai.jpg">
+            <h3>Hyundai Verna</h3>
+            <p>Starting at</p>
+            <div class="price-row">
+                <span>₹4000 / day</span>
+                <button onclick="rentNow('Hyundai Verna',4000)">Rent</button>
+            </div>
+        </div>
+
+        <div class="car-card">
+            <img src="./images/maruti.jpg">
+            <h3>Maruti Jimny</h3>
+            <p>Starting at</p>
+            <div class="price-row">
+                <span>₹4500 / day</span>
+                <button onclick="rentNow('Maruti Jimny',4500)">Rent</button>
+            </div>
+        </div>
+    </section>
+    <script>
+        function rentNow(carName, price) {
+            localStorage.setItem("selectedCar", carName);
+            window.location.href = "booking.html?price=" + price;
+        }
+    </script>
+
+
+
+</body>
+
+</html>

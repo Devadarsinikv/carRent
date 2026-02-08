@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Car Booking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <style>
+        body {
+            background: linear-gradient(90deg, transparent 70%), url(./images/book.png);
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+            padding: 3rem 4rem;
+            padding-right: 80px;
+        }
+    </style>
+
+    <div class="booking-container">
+        <form id="bookingForm">
+            <h2>Book Your Car</h2>
+
+            <p id="priceDisplay">₹ / day</p>
+
+            <input type="text" id="customerName" placeholder="Full Name" required>
+            <input type="text" id="customerPhone" placeholder="Phone Number" required>
+
+            <label>Pickup Date</label>
+            <input type="date" id="pickupDate" required>
+
+            <label>Return Date</label>
+            <input type="date" id="returnDate" required>
+
+            <label>Pickup Time</label>
+            <input type="time" id="pickupTime" required>
+
+            <h3>Total ₹ <span id="totalCost">0</span></h3>
+            <button type="confirm-btn">Confirm Booking</button>
+        </form>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const pricePerDay = Number(params.get("price"));
+        const carName = localStorage.getItem("selectedCar");
+
+        document.getElementById("priceDisplay").innerText = "₹ " + pricePerDay + " / day";
+
+        pickupDate.addEventListener("change", calculateTotal);
+        returnDate.addEventListener("change", calculateTotal);
+
+        function calculateTotal() {
+            const pickup = new Date(pickupDate.value);
+            const ret = new Date(returnDate.value);
+
+            if (ret > pickup) {
+                const days = (ret - pickup) / (1000 * 60 * 60 * 24);
+                totalCost.textContent = days * pricePerDay;
+            }
+        }
+
+        document.getElementById("bookingForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+
+            bookings.push({
+                car: carName,
+                name: customerName.value,
+                phone: customerPhone.value,
+                pickupDate: pickupDate.value,
+                returnDate: returnDate.value,
+                pickupTime: pickupTime.value,
+                total: totalCost.textContent
+            });
+
+            localStorage.setItem("bookings", JSON.stringify(bookings));
+
+            alert("✅ Booking Successful 🚗");
+            this.reset();
+            totalCost.textContent = 0;
+        });
+    </script>
+
+</body>
+
+</html>

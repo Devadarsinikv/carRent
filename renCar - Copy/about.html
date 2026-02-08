@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testimonial Slider</title>
+
+    <style>
+        body {
+            background: linear-gradient(90deg, rgb(25, 49, 1), transparent 10%), url(./images/manali.png);
+        
+            background-size: cover;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+        }
+
+        .testimonial-container {
+            text-align: center;
+            max-width: 700px;
+            padding: 20px;
+        }
+
+        /* Header */
+        .subheadline {
+            color: #fcf7f7;
+            letter-spacing: 3px;
+            font-size: 50px;
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+
+        /* Quote */
+        .quote {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 40px;
+            color: #c2e015;
+            line-height: 1.4;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hidden animation state */
+        .fade-out {
+            opacity: 0;
+            transform: translateY(-15px);
+        }
+
+        /* Author */
+        .author {
+            margin-top: 15px;
+            color: #f3ef0c;
+            font-size: 44px;
+        }
+
+        @media(max-width:600px) {
+            .quote {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="testimonial-container">
+        <div class="subheadline">WHAT OUR CUSTOMERS SAY</div>
+        <div id="quote" class="quote"></div>
+        <div id="author" class="author"></div>
+    </div>
+
+    <script>
+        const testimonials = [
+            {
+                text: "Perfect service from start to finish. The self-drive car handled hilly roads beautifully.",
+                author: "Priya S — Coimbatore"
+            },
+            {
+                text: "Booking was quick and easy. The vehicle quality exceeded my expectations.",
+                author: "Arun K — Chennai"
+            },
+            {
+                text: "Affordable pricing and excellent support made our family trip stress-free.",
+                author: "Divya R — Bangalore"
+            }
+        ];
+
+        let index = 0;
+        const quoteEl = document.getElementById("quote");
+        const authorEl = document.getElementById("author");
+
+        function showTestimonial(i) {
+            quoteEl.textContent = `"${testimonials[i].text}"`;
+            authorEl.textContent = testimonials[i].author;
+        }
+
+        // Initial load
+        showTestimonial(index);
+
+        function cycleTestimonials() {
+            // Stay visible for 4 seconds, then fade out
+            setTimeout(() => {
+                quoteEl.classList.add("fade-out");
+
+                // Wait 0.8s fade out
+                setTimeout(() => {
+                    index = (index + 1) % testimonials.length;
+                    showTestimonial(index);
+
+                    // Fade back in
+                    quoteEl.classList.remove("fade-out");
+
+                    // Repeat loop
+                    cycleTestimonials();
+
+                }, 800);
+
+            }, 4000);
+        }
+
+        cycleTestimonials();
+    </script>
+
+</body>
+
+</html>

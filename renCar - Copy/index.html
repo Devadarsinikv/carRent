@@ -1,0 +1,149 @@
+ <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Rental</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merienda:wght@300..900&family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap"
+        rel="stylesheet">
+
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" data-aos="fade-down">
+        <h2 class="logo">DRIVEPEDIA</h2>
+        <ul class="nav-links">
+            <li><a href="car.html">Cars</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="bookings.html">Order</a></li>
+            <li><a href="about.html">About</a></li>
+        </ul>
+        <button class="contact-btn">Contact</button>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+
+        <div class="hero-left" data-aos="fade-right">
+            <h1>Your Journey,<br>Your Car, Your Way.</h1>
+            <p>
+                Enjoy the freedom of exploring Manali in a clean, reliable,
+                and fully-insured self-drive car.
+            </p>
+
+            <div class="hero-buttons">
+                <button class="whatsapp">💬 Contact on WhatsApp</button>
+                <button class="call">📞 Contact on Call</button>
+            </div>
+
+            <button onclick="location.href='car.html'" class="calls">
+                View Cars
+            </button>
+        </div>
+
+        <div class="hero-right" data-aos="zoom-in">
+            <img src="./images/car.jpg" class="car-img">
+
+            <div class="stats">
+                <div class="stat-box" data-aos="fade-up" data-aos-delay="200">
+                    <h2>10+</h2>
+                    <p>Car Types</p>
+                </div>
+
+                <div class="stat-box" data-aos="fade-up" data-aos-delay="400">
+                    <h2>1.5K+</h2>
+                    <p>People</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE SECTION -->
+    <section class="why-choose">
+
+        <div class="why-right" data-aos="fade-up">
+            <img src="./images/jimny.jpg" class="why-car">
+
+            <div class="tag tag1" data-aos="zoom-in">Easy Booking<p>Book in minutes</p></div>
+            <div class="tag tag2" data-aos="zoom-in" data-aos-delay="200">Quality & Variety<p>Premium cars</p></div>
+            <div class="tag tag3" data-aos="zoom-in" data-aos-delay="400">Affordable Rates<p>No hidden fees</p></div>
+        </div>
+
+        <div class="why-left" data-aos="fade-left">
+            <h2>Why Choose DrivePedia?</h2>
+            <p>
+                Flexible booking, transparent pricing,
+                premium vehicles, worry-free driving.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- READY SECTION -->
+    <section class="ready" data-aos="zoom-in">
+        <div class="ready-content">
+            <h2>Ready to Go?</h2>
+            <p>Book your self-drive car in Manali now.</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <section class="footer-section" data-aos="fade-up">
+
+        <div class="map">
+            <iframe src="https://www.google.com/maps?q=Manali&output=embed" width="100%" height="250"></iframe>
+        </div>
+
+        <div class="footer-links">
+
+            <div>
+                <h4>Quick Link</h4>
+                <p>About Us</p>
+                <p>Who we are</p>
+                <p>Contact Us</p>
+                <button type="button" onclick="window.open('#services','_self');">About</button>
+            </div>
+
+            <div>
+                <h4>The Cars</h4>
+                <p>How it works</p>
+                <p>Pick a car</p>
+                <p>FAQ</p>
+            </div>
+
+            <div>
+                <h4>Social Media</h4>
+                <p>Email</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer class="copyright">
+        <p>Copyright © 2025 Drivepedia. All rights reserved.</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+    </script>
+
+</body>
+
+</html>
